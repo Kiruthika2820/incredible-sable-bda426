@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Registration</h2>
+    <form id="registerForm">
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value.trim();
+    const users = getUsers();
+
+    if(users.find(u => u.email.toLowerCase() === email.toLowerCase())){
+        alert("Account already exists! Please login.");
+        return;
+    }
+
+    const newId = users.length ? users[users.length-1].id + 1 : 1;
+    users.push({ email, password, id: newId });
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+    alert("Registration successful! Please login.");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

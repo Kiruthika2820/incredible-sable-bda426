@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Respond to Complaint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" style="max-width: 600px;">
+    <h2>Respond to Complaint</h2>
+
+    <p><strong>Tracking ID:</strong> <span id="trackingIdDisplay"></span></p>
+    <p><strong>Category:</strong> <span id="categoryDisplay"></span></p>
+    <p><strong>Title:</strong> <span id="titleDisplay"></span></p>
+    <p><strong>Description:</strong> <span id="descriptionDisplay"></span></p>
+
+    <form id="respondForm">
+        <label>Response:</label>
+        <textarea id="responseText" rows="6" placeholder="Enter your response here..." required></textarea>
+
+        <button type="submit">Submit Response</button>
+        <button type="button" onclick="window.location.href='admin_dashboard.html'" 
+                style="margin-left:10px; background:#ccc; color:#333;">Cancel</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+<script>
+ensureAdminLoggedIn(); // Check admin login
+
+// Get tracking ID from query string
+const urlParams = new URLSearchParams(window.location.search);
+const trackingId = urlParams.get('trackingId');
+document.getElementById("trackingIdDisplay").textContent = trackingId;
+
+// Load complaint details
+const complaint = getComplaints().find(c => c.trackingId === trackingId);
+if(!complaint){
+    alert("Invalid Tracking ID!");
+    window.location.href = "admin_dashboard.html";
+}
+
+document.getElementById("categoryDisplay").textContent = complaint.category;
+document.getElementById("titleDisplay").textContent = complaint.title;
+document.getElementById("descriptionDisplay").textContent = complaint.description;
+
+// Handle response submission
+document.getElementById("respondForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const response = document.getElementById("responseText").value.trim();
+    if(!response){
+        alert("Please enter a response!");
+        return;
+    }
+
+    respondComplaint(trackingId, response);
+
+    // Clear form
+    document.getElementById("responseText").value = "";
+
+    alert("Response submitted successfully!");
+    window.location.href = "admin_dashboard.html";
+});
+</script>
+
+</body>
+</html>

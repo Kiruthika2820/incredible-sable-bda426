@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Complaint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Track Complaint</h2>
+
+    <form id="trackForm">
+        <input type="text" id="trackingId" placeholder="Enter Tracking ID" required>
+        <button type="submit">Track</button>
+    </form>
+
+    <div id="result" style="margin-top:20px;"></div>
+</div>
+
+<script src="script.js"></script>
+<script>
+ensureStudentLoggedIn();
+
+document.getElementById("trackForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const trackingId = document.getElementById("trackingId").value.trim();
+    const complaint = trackComplaint(trackingId);
+
+    const resultDiv = document.getElementById("result");
+    if(complaint){
+        resultDiv.innerHTML = `
+            <p><strong>Status:</strong> ${complaint.status}</p>
+            <p><strong>Response:</strong> ${complaint.response || "No response yet"}</p>
+        `;
+    } else {
+        resultDiv.innerHTML = "";
+    }
+});
+</script>
+
+</body>
+</html>

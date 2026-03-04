@@ -1,0 +1,395 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card Container */
+.container {
+    background: white;
+    padding: 40px;
+    width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Headings */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1a237e;
+}
+
+/* Input Fields */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 18px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #1976d2;
+    outline: none;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0d47a1;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: #1976d2;
+    font-size: 14px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th {
+    background-color: #1976d2;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+table tr:hover {
+    background-color: #f1f7ff;
+}
+
+/* Status Badge */
+.status-pending {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.status-resolved {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media(max-width: 500px) {
+    .container {
+        width: 90%;
+        padding: 25px;
+    }
+}
+/* ========================= */
+/* ADMIN LOGIN SPECIAL STYLE */
+/* ========================= */
+
+.admin-container {
+    background: #ffffff;
+    padding: 45px;
+    width: 420px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    border-top: 5px solid #c62828;
+}
+
+.admin-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #c62828;
+}
+
+.admin-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 18px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.admin-container input:focus {
+    border-color: #c62828;
+    outline: none;
+}
+
+.admin-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #c62828;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-container button:hover {
+    background-color: #8e0000;
+}
+.container a {
+    transition: 0.3s;
+}
+
+.container a:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}   
+/* ========================== */
+/* Dashboard Buttons */
+.container a.btn-blue,
+.container button.btn-blue {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background-color: #1976d2;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.container a.btn-blue:hover,
+.container button.btn-blue:hover {
+    background-color: #0d47a1;
+    transform: scale(1.03);
+}
+
+/* Green button for Track Complaint */
+.container a.btn-green,
+.container button.btn-green {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background-color: #43a047;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.container a.btn-green:hover,
+.container button.btn-green:hover {
+    background-color: #2e7d32;
+    transform: scale(1.03);
+}
+
+/* Red button for Logout */
+.container button.btn-red {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background-color: #c62828;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container button.btn-red:hover {
+    background-color: #8e0000;
+    transform: scale(1.03);
+}
+
+/* Dashboard layout tweaks */
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 40px 30px;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container h2 {
+    color: #1a237e;
+    margin-bottom: 30px;
+    text-align: center;
+}
+ /* ========================== */
+ /* Student Dashboard Buttons */
+ /* ========================== */
+
+.container button,
+.container a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    background-color: #1976d2; /* Blue color for all buttons */
+    color: white; /* White text for contrast */
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.container button:hover,
+.container a:hover {
+    background-color: #0d47a1; /* Darker blue on hover */
+    transform: scale(1.03);
+}
+/* ========================== */
+/* Admin Respond Page Styling */
+/* ========================== */
+
+/* Container tweaks */
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 35px 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Heading */
+.container h2 {
+    color: #1a237e;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+/* Paragraphs for complaint details */
+.container p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+/* Labels */
+.container label {
+    font-weight: bold;
+    color: #1976d2;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Textarea */
+.container textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: vertical;
+    transition: 0.3s;
+}
+
+.container textarea:focus {
+    border-color: #1976d2;
+    outline: none;
+}
+
+/* Buttons */
+.container button {
+    padding: 12px 20px;
+    margin-top: 15px;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* Submit button (blue) */
+.container button[type="submit"] {
+    background-color: #1976d2;
+    color: white;
+}
+
+.container button[type="submit"]:hover {
+    background-color: #0d47a1;
+    transform: scale(1.03);
+}
+
+/* Cancel button (gray) */
+.container button[type="button"] {
+    background-color: #ccc;
+    color: #333;
+    margin-left: 10px;
+}
+
+.container button[type="button"]:hover {
+    background-color: #999;
+    color: #fff;
+}
+/* ========================== */
+/* "New User? Register" button style */
+/* ========================== */
+.btn-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #1976d2; /* Blue button */
+    color: white;               /* White text */
+    font-weight: bold;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+    background-color: #0d47a1;
+    transform: scale(1.03);
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Admin Login</h2>
+
+    <form id="adminLoginForm">
+        <input type="text" id="adminUsername" placeholder="Username" required>
+        <input type="password" id="adminPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.getElementById("adminLoginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("adminUsername").value;
+    const password = document.getElementById("adminPassword").value;
+    adminLogin(username, password);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Admin Dashboard</h2>
+    <button onclick="logout()" class="btn-red" style="float:right;">Logout</button>
+
+    <table id="complaintsTable" border="1" cellpadding="10" cellspacing="0" width="100%" style="margin-top:50px;">
+        <tr>
+            <th>Tracking ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </table>
+</div>
+
+<script src="script.js"></script>
+<script>
+ensureAdminLoggedIn();
+
+const complaints = getComplaints();
+const table = document.getElementById("complaintsTable");
+
+complaints.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+        <td>${c.trackingId}</td>
+        <td>${c.title}</td>
+        <td>${c.status}</td>
+        <td>
+            <button onclick="respondPopup('${c.trackingId}')">Respond</button>
+        </td>
+    `;
+    table.appendChild(tr);
+});
+
+function respondPopup(trackingId){
+    const response = prompt("Enter response for " + trackingId);
+    if(response){
+        respondComplaint(trackingId, response);
+        alert("Response submitted!");
+        location.reload();
+    }
+}
+</script>
+
+</body>
+</html>

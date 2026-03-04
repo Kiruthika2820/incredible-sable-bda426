@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raise Complaint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Raise Complaint / Query / Suggestion</h2>
+
+    <form id="raiseForm">
+
+        <label>Category:</label>
+        <select id="category" required>
+            <option value="">-- Select Category --</option>
+            <option>Complaint</option>
+            <option>Query</option>
+            <option>Suggestion</option>
+        </select>
+
+        <label>Target Type:</label>
+        <select id="targetType" required>
+            <option value="">-- Select Target Type --</option>
+            <option value="department">Department</option>
+            <option value="management">Management</option>
+            <option value="office">Office</option>
+        </select>
+
+        <label>Select Person:</label>
+        <select id="targetPerson" required>
+            <option value="">-- Select Person --</option>
+        </select>
+
+        <label>Title:</label>
+        <input type="text" id="title" placeholder="Enter title" required>
+
+        <label>Description:</label>
+        <textarea id="description" rows="4" placeholder="Enter detailed description" required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<script src="script.js"></script>
+<script>
+ensureStudentLoggedIn();
+
+// Example data
+const departments = [
+    {id:1, name:"CSE/HOD", hod_name:"Mrs.T.S.Murunya", email:"kiruthikakannan061@gmail.com"},
+];
+
+const management = [
+    {id:1, role:"Principal", email:"principal@college.com"},
+    {id:2, role:"Vice Principal", email:"vp@college.com"}
+];
+
+const office = [
+    {id:1, role:"Office Admin", email:"office@college.com"}
+];
+
+// Populate targetPerson based on targetType
+document.getElementById("targetType").addEventListener("change", function(){
+    const type = this.value;
+    const targetSelect = document.getElementById("targetPerson");
+    targetSelect.innerHTML = "<option value=''>-- Select Person --</option>";
+
+    let list = [];
+    if(type === "department") list = departments.map(d=>({id:d.id, name:`${d.name} - ${d.hod_name}`, email:d.email}));
+    else if(type === "management") list = management.map(m=>({id:m.id, name:m.role, email:m.email}));
+    else if(type === "office") list = office.map(o=>({id:o.id, name:o.role, email:o.email}));
+
+    list.forEach(item=>{
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.name;
+        opt.dataset.email = item.email; // store email for later use
+        targetSelect.appendChild(opt);
+    });
+});
+
+// Handle form submission
+document.getElementById("raiseForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const title = document.getElementById("title").value.trim();
+    const category = document.getElementById("category").value;
+    const targetType = document.getElementById("targetType").value;
+    const targetSelect = document.getElementById("targetPerson");
+    const targetId = targetSelect.value;
+    const targetEmail = targetSelect.options[targetSelect.selectedIndex].dataset.email;
+    const description = document.getElementById("description").value.trim();
+
+    if(!title || !category || !targetType || !targetId || !description){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    // Use script.js raiseComplaint function
+    raiseComplaint(title, category, `${targetType}: ${targetSelect.options[targetSelect.selectedIndex].text}`);
+
+    // Simulate email sending with mailto (optional)
+    // window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(description)}`;
+
+    alert(`Complaint submitted to ${targetSelect.options[targetSelect.selectedIndex].text} successfully!`);
+
+    // Clear form
+    document.getElementById("title").value = "";
+    document.getElementById("category").value = "";
+    document.getElementById("targetType").value = "";
+    targetSelect.innerHTML = "<option value=''>-- Select Person --</option>";
+    document.getElementById("description").value = "";
+});
+</script>
+
+</body>
+</html>
